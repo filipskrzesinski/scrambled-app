@@ -33,7 +33,7 @@ export function GuestCard({ guest }: GuestCardProps) {
 
   return (
     <div
-      className="flex flex-col items-start gap-4 rounded-2xl bg-secondary-background px-5 py-5 cursor-pointer transition-all hover:bg-primary-background"
+      className="flex flex-col items-start gap-4 rounded-2xl bg-secondary-background p-6 cursor-pointer transition-all hover:bg-neutral-100"
       onClick={() => router.push(`/guests/${guest.id}`)}
     >
       <div className="flex w-full items-start justify-between">

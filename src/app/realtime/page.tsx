@@ -32,8 +32,8 @@ export default function RealtimePage() {
         }
       />
       <div className="flex w-full grow shrink-0 basis-0 flex-col items-start gap-6 px-6 py-6 overflow-auto mobile:px-4 mobile:py-4">
-        <div className="flex w-full flex-col items-start gap-4 rounded-2xl bg-secondary-background px-6 py-6 mobile:px-4 mobile:py-4">
-          <div className="flex w-full flex-wrap items-center gap-6 mobile:flex-row mobile:flex-wrap mobile:gap-4">
+        <div className="flex w-full flex-col items-start gap-4 rounded-2xl bg-primary-background px-6 py-6 mobile:px-4 mobile:py-4">
+          <div className="flex w-full flex-wrap items-center gap-12 mobile:flex-row mobile:flex-wrap mobile:gap-4">
             <div className="flex flex-col items-start">
               <span className="text-heading-2 font-heading-2 text-primary-text">
                 {realtimeStats.currentGuests}

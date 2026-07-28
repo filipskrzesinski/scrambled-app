@@ -16,9 +16,9 @@ import { Diner } from "@/src/lib/types";
 
 function getTimeBadgeVariant(
   diningTime: string
-): "neutral" | undefined {
+): "success" | undefined {
   const minutes = parseInt(diningTime);
-  if (!isNaN(minutes) && minutes < 20) return "neutral";
+  if (!isNaN(minutes) && minutes < 20) return "success";
   return undefined;
 }
 
