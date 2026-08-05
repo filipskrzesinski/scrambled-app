@@ -109,6 +109,16 @@ export const realtimeStats = {
   expectedIn15Min: 6,
 };
 
+export const loyaltyStats = {
+  activeMembers: 312,
+  rewardsRedeemedThisWeek: 18,
+};
+
+export const promoStats = {
+  running: 2,
+  scheduled: 1,
+};
+
 export const floorSections: FloorSection[] = [
   {
     id: "bar",

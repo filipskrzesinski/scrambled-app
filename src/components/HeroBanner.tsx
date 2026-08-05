@@ -9,7 +9,7 @@ export function HeroBanner() {
   return (
     <div className="flex h-80 w-full max-w-[768px] flex-none flex-col items-center justify-center gap-8 overflow-hidden rounded-xl relative">
       <div className="flex flex-col items-center justify-center gap-1 absolute z-10">
-        <span className="text-editorial-h3 font-editorial-h3 text-white">
+        <span className="text-editorial-h2 font-editorial-h2 text-white">
           {RESTAURANT_NAME}
         </span>
         <span className="text-editorial-body font-editorial-body text-white">
