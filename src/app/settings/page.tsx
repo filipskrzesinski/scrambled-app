@@ -17,6 +17,12 @@ import { FeatherStar } from "@subframe/core";
 import { FeatherPlus } from "@subframe/core";
 import { FeatherCheck } from "@subframe/core";
 import { FeatherX } from "@subframe/core";
+import { FeatherClock } from "@subframe/core";
+import { FeatherStore } from "@subframe/core";
+import { FeatherBell } from "@subframe/core";
+import { FeatherUser } from "@subframe/core";
+import { FeatherImage } from "@subframe/core";
+import { FeatherAlertTriangle } from "@subframe/core";
 import {
   RESTAURANT_NAME,
   RESTAURANT_ADDRESS,
@@ -158,11 +164,49 @@ const NOTIFICATION_ITEMS = [
   },
 ] as const;
 
+const SECTIONS = [
+  { id: "profile", label: "Restaurant profile" },
+  { id: "hours", label: "Hours" },
+  { id: "notifications", label: "Notifications" },
+  { id: "account", label: "Account" },
+  { id: "reviews", label: "Review photos" },
+  { id: "danger", label: "Danger zone" },
+] as const;
+
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="text-body-bold font-body-bold text-primary-text">
       {children}
     </span>
+  );
+}
+
+function SectionHeader({
+  icon,
+  title,
+  subtitle,
+  tone = "default",
+}: {
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  tone?: "default" | "danger";
+}) {
+  const titleColor = tone === "danger" ? "text-error-700" : "text-primary-text";
+  return (
+    <div className="flex w-full flex-col items-start gap-1">
+      <div className="flex items-center gap-2">
+        <span className={`flex items-center text-[18px] ${titleColor}`}>
+          {icon}
+        </span>
+        <span className={`text-heading-3 font-heading-3 ${titleColor}`}>
+          {title}
+        </span>
+      </div>
+      <span className="text-support font-support text-subtext-color">
+        {subtitle}
+      </span>
+    </div>
   );
 }
 
@@ -282,6 +326,15 @@ export default function SettingsPage() {
   const removeReviewPhoto = (id: string) =>
     setReviewPhotos((prev) => prev.filter((p) => p.id !== id));
 
+  const [activeSection, setActiveSection] = useState<string>(SECTIONS[0].id);
+
+  const scrollToSection = (id: string) => {
+    setActiveSection(id);
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <div className="flex h-full w-full flex-col items-start overflow-hidden bg-base-background">
       <PageHeader
@@ -304,15 +357,38 @@ export default function SettingsPage() {
           </Button>
         }
       />
-      <div className="flex w-full grow shrink-0 basis-0 flex-col items-center gap-6 px-6 py-6 overflow-auto mobile:px-4 mobile:py-4">
+      <div className="flex w-full grow shrink-0 basis-0 justify-center gap-8 px-6 py-6 overflow-auto mobile:px-4 mobile:py-4">
+        <nav className="sticky top-0 flex w-56 flex-none flex-col items-stretch gap-1 self-start mobile:hidden">
+          {SECTIONS.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              onClick={() => scrollToSection(section.id)}
+              className={`flex w-full items-center rounded-lg px-3 py-2 text-left text-body-bold font-body-bold transition-colors hover:bg-neutral-100 ${
+                activeSection === section.id ? "bg-neutral-100" : ""
+              } ${
+                section.id === "danger"
+                  ? "text-error-700"
+                  : activeSection === section.id
+                    ? "text-primary-text"
+                    : "text-secondary-text hover:text-primary-text"
+              }`}
+            >
+              {section.label}
+            </button>
+          ))}
+        </nav>
         <div className="flex w-full max-w-[768px] flex-col items-start gap-6">
           {/* Restaurant profile */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
-            <div className="flex w-full flex-col items-start gap-1">
-              <span className="text-heading-3 font-heading-3 text-primary-text">
-                Restaurant profile
-              </span>
-            </div>
+          <div
+            id="profile"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
+            <SectionHeader
+              icon={<FeatherStore />}
+              title="Restaurant profile"
+              subtitle="Photos and info"
+            />
             <div className="flex w-full flex-col items-start gap-4">
               <input
                 ref={coverInputRef}
@@ -530,18 +606,20 @@ export default function SettingsPage() {
           </div>
 
           {/* Hours */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
-            <div className="flex w-full flex-col items-start gap-1">
-              <span className="text-heading-3 font-heading-3 text-primary-text">
-                Hours
-              </span>
-            </div>
+          <div
+            id="hours"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
+            <SectionHeader
+              icon={<FeatherClock />}
+              title="Hours"
+              subtitle="Set your weekly opening and closing times"
+            />
             <div className="flex w-full flex-col items-start">
-              {DAYS.map((day, index) => {
+              {DAYS.map((day) => {
                 const value = hours[day];
                 return (
                   <React.Fragment key={day}>
-                    {index > 0 && <Divider />}
                     <div className="flex w-full items-center gap-4 py-3 mobile:flex-col mobile:items-start">
                       <span className="w-28 flex-none text-body-bold font-body-bold text-primary-text">
                         {day}
@@ -591,12 +669,15 @@ export default function SettingsPage() {
           </div>
 
           {/* Notifications */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
-            <div className="flex w-full flex-col items-start gap-1">
-              <span className="text-heading-3 font-heading-3 text-primary-text">
-                Notifications
-              </span>
-            </div>
+          <div
+            id="notifications"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
+            <SectionHeader
+              icon={<FeatherBell />}
+              title="Notifications"
+              subtitle="Choose which service alerts reach your inbox"
+            />
             <div className="flex w-full flex-col items-start">
               {NOTIFICATION_ITEMS.map((item, index) => (
                 <React.Fragment key={item.id}>
@@ -626,12 +707,15 @@ export default function SettingsPage() {
           </div>
 
           {/* Account */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
-            <div className="flex w-full flex-col items-start gap-1">
-              <span className="text-heading-3 font-heading-3 text-primary-text">
-                Account
-              </span>
-            </div>
+          <div
+            id="account"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
+            <SectionHeader
+              icon={<FeatherUser />}
+              title="Account"
+              subtitle="Your login details and the timezone service runs on"
+            />
             <div className="flex w-full flex-col items-start gap-4">
               <div className="flex w-full flex-col items-start gap-1.5">
                 <FieldLabel>Owner name</FieldLabel>
@@ -674,13 +758,16 @@ export default function SettingsPage() {
           </div>
 
           {/* Review photos */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
+          <div
+            id="reviews"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
             <div className="flex w-full items-start justify-between gap-4">
-              <div className="flex flex-col items-start gap-1">
-                <span className="text-heading-3 font-heading-3 text-primary-text">
-                  Review photos
-                </span>
-              </div>
+              <SectionHeader
+                icon={<FeatherImage />}
+                title="Review photos"
+                subtitle="Approve the photos guests attach to their reviews"
+              />
               {pendingReviewCount > 0 && (
                 <Badge variant="notice">{pendingReviewCount} pending</Badge>
               )}
@@ -762,12 +849,16 @@ export default function SettingsPage() {
           </div>
 
           {/* Danger zone */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4">
-            <div className="flex w-full flex-col items-start gap-1">
-              <span className="text-heading-3 font-heading-3 text-error-700">
-                Danger zone
-              </span>
-            </div>
+          <div
+            id="danger"
+            className="flex w-full scroll-mt-6 flex-col items-start gap-6 rounded-2xl bg-primary-background p-8 mobile:px-4 mobile:py-4"
+          >
+            <SectionHeader
+              icon={<FeatherAlertTriangle />}
+              title="Danger zone"
+              subtitle="Permanent actions that can't be undone"
+              tone="danger"
+            />
             <div className="flex w-full items-center gap-4 mobile:flex-col mobile:items-start">
               <div className="flex grow shrink-0 basis-0 flex-col items-start gap-0.5">
                 <span className="text-body-bold font-body-bold text-primary-text">
