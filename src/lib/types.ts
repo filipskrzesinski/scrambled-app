@@ -14,6 +14,7 @@ export interface Guest {
 
 export interface Diner {
   id: string;
+  guestId: string;
   name: string;
   initials: string;
   avatarUrl?: string;

@@ -117,6 +117,7 @@ export const floorSections: FloorSection[] = [
     diners: [
       {
         id: "d1",
+        guestId: "4",
         name: "Michael Johnson",
         initials: "MJ",
         avatarUrl:
@@ -128,6 +129,7 @@ export const floorSections: FloorSection[] = [
       },
       {
         id: "d2",
+        guestId: "1",
         name: "Sarah Lee",
         initials: "SL",
         partySize: 1,
@@ -146,6 +148,7 @@ export const floorSections: FloorSection[] = [
     diners: [
       {
         id: "d3",
+        guestId: "3",
         name: "Emily Chen",
         initials: "EC",
         avatarUrl:
@@ -157,6 +160,7 @@ export const floorSections: FloorSection[] = [
       },
       {
         id: "d4",
+        guestId: "6",
         name: "David Wilson",
         initials: "DW",
         avatarUrl:
@@ -169,6 +173,7 @@ export const floorSections: FloorSection[] = [
       },
       {
         id: "d5",
+        guestId: "5",
         name: "Rachel Brown",
         initials: "RB",
         partySize: 6,
@@ -185,6 +190,7 @@ export const floorSections: FloorSection[] = [
     diners: [
       {
         id: "d6",
+        guestId: "2",
         name: "James Thompson",
         initials: "JT",
         avatarUrl:
@@ -197,6 +203,7 @@ export const floorSections: FloorSection[] = [
       },
       {
         id: "d7",
+        guestId: "7",
         name: "Amanda Miller",
         initials: "AM",
         avatarUrl:
@@ -209,6 +216,7 @@ export const floorSections: FloorSection[] = [
       },
       {
         id: "d8",
+        guestId: "8",
         name: "Kevin Park",
         initials: "KP",
         partySize: 2,

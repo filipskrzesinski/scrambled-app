@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { Avatar } from "@/ui/components/Avatar";
 import { Badge } from "@/ui/components/Badge";
 import { DropdownMenu } from "@/ui/components/DropdownMenu";
@@ -35,9 +36,12 @@ interface DinerCardProps {
 }
 
 export function DinerCard({ diner }: DinerCardProps) {
+  const router = useRouter();
+
   return (
     <div
-      className={`flex w-full flex-col items-start gap-3 rounded-lg bg-secondary-background px-4 py-4${
+      onClick={() => router.push(`/guests/${diner.guestId}`)}
+      className={`flex w-full flex-col items-start gap-3 rounded-lg bg-secondary-background px-4 py-4 cursor-pointer transition-colors hover:bg-neutral-100${
         diner.isOvertime
           ? " border border-solid border-notice-border"
           : ""
@@ -60,7 +64,9 @@ export function DinerCard({ diner }: DinerCardProps) {
             <IconButton
               size="small"
               icon={<FeatherMoreVertical />}
-              onClick={(event: React.MouseEvent<HTMLButtonElement>) => {}}
+              onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+                event.stopPropagation();
+              }}
             />
           </SubframeCore.DropdownMenu.Trigger>
           <SubframeCore.DropdownMenu.Portal>
@@ -71,7 +77,10 @@ export function DinerCard({ diner }: DinerCardProps) {
               asChild={true}
             >
               <DropdownMenu>
-                <DropdownMenu.DropdownItem icon={<FeatherUser />}>
+                <DropdownMenu.DropdownItem
+                  icon={<FeatherUser />}
+                  onClick={() => router.push(`/guests/${diner.guestId}`)}
+                >
                   View profile
                 </DropdownMenu.DropdownItem>
                 <DropdownMenu.DropdownItem icon={<FeatherMoveRight />}>
