@@ -109,9 +109,9 @@ export default function GuestProfilePage() {
           </div>
         }
       />
-      <div className="flex w-full grow shrink-0 basis-0 items-start gap-6 px-6 py-6 overflow-auto mobile:flex-col mobile:flex-nowrap mobile:gap-6 mobile:px-4 mobile:py-4">
+      <div className="flex w-full grow shrink-0 basis-0 items-start gap-4 px-6 py-6 overflow-auto mobile:flex-col mobile:flex-nowrap mobile:gap-4 mobile:px-4 mobile:py-4">
         {/* Main content */}
-        <div className="flex grow shrink-0 basis-0 flex-col items-start gap-6 self-stretch">
+        <div className="flex grow shrink-0 basis-0 flex-col items-start gap-4 self-stretch">
           {/* Profile header card */}
           <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background px-6 py-6 mobile:px-4 mobile:py-4">
             <div className="flex w-full items-center gap-6 mobile:flex-col mobile:flex-nowrap mobile:items-start mobile:justify-start mobile:gap-6">
@@ -140,32 +140,30 @@ export default function GuestProfilePage() {
           </div>
 
           {/* Stats card */}
-          <div className="flex w-full flex-col items-start gap-6 rounded-2xl bg-primary-background px-6 py-6 mobile:px-4 mobile:py-4">
-            <div className="flex w-full items-center gap-6 rounded-lg bg-secondary-background px-6 py-4 mobile:flex-row mobile:flex-wrap mobile:gap-4">
-              <div className="flex flex-col items-start">
-                <span className="text-caption font-caption text-secondary-text">
-                  Visits
-                </span>
-                <span className="text-heading-2 font-heading-2 text-primary-text">
-                  {visits}
-                </span>
-              </div>
-              <div className="flex flex-col items-start">
-                <span className="text-caption font-caption text-secondary-text">
-                  Total spend
-                </span>
-                <span className="text-heading-2 font-heading-2 text-primary-text">
-                  {formatCurrency(totalSpend)}
-                </span>
-              </div>
-              <div className="flex flex-col items-start">
-                <span className="text-caption font-caption text-secondary-text">
-                  Comps redeemed
-                </span>
-                <span className="text-heading-2 font-heading-2 text-primary-text">
-                  {comps}
-                </span>
-              </div>
+          <div className="flex w-full items-center gap-6 rounded-2xl bg-primary-background px-6 py-6 mobile:flex-row mobile:flex-wrap mobile:gap-4 mobile:px-4 mobile:py-4">
+            <div className="flex flex-col items-start">
+              <span className="text-caption font-caption text-secondary-text">
+                Visits
+              </span>
+              <span className="text-heading-2 font-heading-2 text-primary-text">
+                {visits}
+              </span>
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-caption font-caption text-secondary-text">
+                Total spend
+              </span>
+              <span className="text-heading-2 font-heading-2 text-primary-text">
+                {formatCurrency(totalSpend)}
+              </span>
+            </div>
+            <div className="flex flex-col items-start">
+              <span className="text-caption font-caption text-secondary-text">
+                Comps redeemed
+              </span>
+              <span className="text-heading-2 font-heading-2 text-primary-text">
+                {comps}
+              </span>
             </div>
           </div>
 
@@ -225,7 +223,7 @@ export default function GuestProfilePage() {
         </div>
 
         {/* Sidebar */}
-        <div className="flex w-72 flex-none flex-col items-start gap-6 self-stretch mobile:h-auto mobile:w-full mobile:flex-none">
+        <div className="flex w-72 flex-none flex-col items-start gap-4 self-stretch mobile:h-auto mobile:w-full mobile:flex-none">
           {/* Tags card */}
           <div className="flex w-full flex-col items-start gap-4 rounded-2xl bg-primary-background px-6 py-6">
             <span className="text-heading-3 font-heading-3 text-primary-text">
