@@ -1,4 +1,4 @@
-import { Guest, FloorSection, Restaurant, Visit } from "./types";
+import { Diner, Guest, FloorSection, Restaurant, Visit } from "./types";
 
 export const RESTAURANT_NAME = "Beit Rima";
 export const RESTAURANT_ADDRESS = "138 Church St.";
@@ -108,6 +108,39 @@ export const realtimeStats = {
   tableTurnover: "2.4x",
   expectedIn15Min: 6,
 };
+
+/**
+ * A table is considered "behind" once it has been seated longer than this.
+ * Kept in one place so the home page and the floor view agree.
+ */
+export const TURN_TARGET_MINUTES = 75;
+
+/** Parses a dining time label ("47 min", "1h 25m") into total minutes. */
+export function parseDiningMinutes(diningTime: string): number {
+  const hours = diningTime.match(/(\d+)\s*h/);
+  const minutes = diningTime.match(/(\d+)\s*m/);
+  return (
+    (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0)
+  );
+}
+
+/** True when a table is flagged overtime or has run past the turn target. */
+export function isTableBehind(diner: Diner): boolean {
+  return (
+    diner.isOvertime === true ||
+    parseDiningMinutes(diner.diningTime) > TURN_TARGET_MINUTES
+  );
+}
+
+/** Number of seated tables currently running behind their turn target. */
+export function getTablesBehind(
+  sections: FloorSection[] = floorSections
+): number {
+  return sections.reduce(
+    (total, section) => total + section.diners.filter(isTableBehind).length,
+    0
+  );
+}
 
 export const loyaltyStats = {
   activeMembers: 312,

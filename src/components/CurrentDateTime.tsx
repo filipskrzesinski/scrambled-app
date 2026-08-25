@@ -24,7 +24,7 @@ export function CurrentDateTime() {
       <span className="text-data-body font-data-body text-white">
         {dateStr}
       </span>
-      <span className="text-data-h5 font-data-h5 text-white">&bull;</span>
+      <span className="text-data-h-5 font-data-h-5 text-white">&bull;</span>
       <span className="text-data-body font-data-body text-white">
         {timeStr}
       </span>

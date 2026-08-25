@@ -138,30 +138,11 @@ const DEFAULT_HOURS: Record<string, DayHours> = {
 };
 
 const NOTIFICATION_ITEMS = [
-  {
-    id: "reservations",
-    label: "New reservations",
-    description: "Get notified the moment a booking comes in.",
-    default: true,
-  },
-  {
-    id: "reviews",
-    label: "Guest reviews",
-    description: "Know when a guest leaves feedback after dining.",
-    default: true,
-  },
-  {
-    id: "summary",
-    label: "Daily summary email",
-    description: "A recap of covers, revenue, and no-shows each night.",
-    default: false,
-  },
-  {
-    id: "inventory",
-    label: "Low inventory alerts",
-    description: "Warn me when key ingredients run low.",
-    default: true,
-  },
+  { id: "reservations", label: "New reservations", default: true },
+  { id: "reviews", label: "Guest reviews", default: true },
+  { id: "summary", label: "Daily summary email", default: false },
+  { id: "inventory", label: "Low inventory alerts", default: true },
+  { id: "worker-late", label: "Worker running late alert", default: true },
 ] as const;
 
 const SECTIONS = [
@@ -686,9 +667,6 @@ export default function SettingsPage() {
                     <div className="flex grow shrink-0 basis-0 flex-col items-start gap-0.5">
                       <span className="text-body-bold font-body-bold text-primary-text">
                         {item.label}
-                      </span>
-                      <span className="text-caption font-caption text-secondary-text">
-                        {item.description}
                       </span>
                     </div>
                     <Switch

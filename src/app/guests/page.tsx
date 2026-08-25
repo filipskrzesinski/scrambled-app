@@ -103,7 +103,9 @@ export default function GuestsPage() {
               </TextField>
             </div>
             <div className="flex items-center gap-2 mobile:w-full mobile:justify-between">
-              <Badge variant="neutral">{filteredGuests.length} guests</Badge>
+              <span className="whitespace-nowrap text-caption font-caption text-secondary-text">
+                {filteredGuests.length} guests
+              </span>
               <ToggleGroup
                 value={view}
                 onValueChange={(value: string) => value && setView(value)}

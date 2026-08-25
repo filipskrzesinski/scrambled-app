@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { HeroBanner } from "@/src/components/HeroBanner";
 import { IndexRow } from "@/src/components/IndexRow";
-import { ServiceStatusStrip } from "@/src/components/ServiceStatusStrip";
+import { ServiceStatusCard } from "@/ui/components/ServiceStatusCard";
 import {
   SCRAMBLED_LOGO_URL,
   floorSections,
+  getTablesBehind,
   guests,
   loyaltyStats,
   promoStats,
@@ -15,8 +17,16 @@ export default function Home() {
     (total, section) => total + section.guestCount,
     0
   );
+  const tablesBehind = getTablesBehind();
+  /** Service is live once there are guests on the floor. */
+  const serviceInProgress = seated > 0;
 
-  const navItems = [
+  const navItems: {
+    href: string;
+    label: string;
+    description: string;
+    metric?: string;
+  }[] = [
     {
       href: "/realtime",
       label: "Realtime",
@@ -45,7 +55,6 @@ export default function Home() {
       href: "/settings",
       label: "Settings",
       description: "Restaurant & account",
-      metric: "—",
     },
   ];
 
@@ -58,12 +67,32 @@ export default function Home() {
       />
       <div className="flex w-full grow shrink-0 basis-0 flex-col items-center gap-12 px-6 pt-40 pb-6">
         <HeroBanner />
-        <ServiceStatusStrip
-          seated={seated}
-          dueSoon={realtimeStats.expectedIn15Min}
-          avgDiningTime={realtimeStats.avgDiningTime}
-        />
-        <div className="flex w-full max-w-[768px] flex-col items-start -mt-6">
+        {serviceInProgress && (
+          <Link
+            href="/realtime"
+            className="flex w-full max-w-[768px] no-underline"
+          >
+            <ServiceStatusCard
+              inProgress={true}
+              statusLabel="Service in progress"
+              seatedCount={`Seated ${seated}`}
+              dueIn={`Due in 15m ${realtimeStats.expectedIn15Min}`}
+              avgTime={`Avg ${realtimeStats.avgDiningTime}`}
+              tablesBehind={
+                tablesBehind === 0
+                  ? "On pace"
+                  : `${tablesBehind} ${
+                      tablesBehind === 1 ? "table" : "tables"
+                    } behind`
+              }
+            />
+          </Link>
+        )}
+        <div
+          className={`flex w-full max-w-[768px] flex-col items-start overflow-hidden rounded-xl bg-primary-background ${
+            serviceInProgress ? "-mt-6" : ""
+          }`}
+        >
           {navItems.map((item, index) => (
             <IndexRow
               key={item.href}
@@ -71,7 +100,7 @@ export default function Home() {
               label={item.label}
               description={item.description}
               metric={item.metric}
-              isLast={index === navItems.length - 1}
+              divided={index > 0}
             />
           ))}
         </div>
